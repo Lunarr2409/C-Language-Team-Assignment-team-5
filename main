@@ -1,0 +1,73 @@
+#include <stdio.h>
+#include <string.h>
+#include "logic.h"
+
+void menu() {
+    printf("\n--- Task Manager ---\n");
+    printf("1. Add Task\n");
+    printf("2. Delete Task\n");
+    printf("3. Mark Complete\n");
+    printf("4. View Tasks\n");
+    printf("5. Process Next Task (Queue)\n");
+    printf("6. Save\n");
+    printf("7. Exit\n");
+}
+
+int main() {
+    Queue q;
+    initQueue(&q);
+    loadFromFile(&q);
+
+    int choice, id;
+    char title[MAX_TITLE], deadline[20];
+
+    while (1) {
+        menu();
+        scanf("%d", &choice);
+
+        switch (choice) {
+        case 1:
+            getchar();
+            printf("Title: ");
+            fgets(title, MAX_TITLE, stdin);
+            title[strcspn(title, "\n")] = 0;
+
+            printf("Deadline: ");
+            fgets(deadline, 20, stdin);
+            deadline[strcspn(deadline, "\n")] = 0;
+
+            id = getNextID(&q);
+            enqueue(&q, createTask(id, title, deadline));
+            break;
+
+        case 2:
+            printf("Enter ID: ");
+            scanf("%d", &id);
+            deleteTask(&q, id);
+            break;
+
+        case 3:
+            printf("Enter ID: ");
+            scanf("%d", &id);
+            markComplete(&q, id);
+            break;
+
+        case 4:
+            displayTasks(&q);
+            break;
+
+        case 5:
+            dequeue(&q);
+            break;
+
+        case 6:
+            saveToFile(&q);
+            break;
+
+        case 7:
+            saveToFile(&q);
+            freeQueue(&q);
+            return 0;
+        }
+    }
+}
